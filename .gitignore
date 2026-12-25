@@ -1,0 +1,11 @@
+# third-party code, data and weights are not committed
+yolov9/
+datasets/
+weights/
+*.pt
+*.zip
+__pycache__/
+.ipynb_checkpoints/
+# training run folders hold heavy files; we commit logs + metrics + plots instead
+results/runs/
+!results/runs/**/results.csv

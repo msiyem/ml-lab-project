@@ -1,0 +1,7 @@
+v0.1|Project skeleton, environment setup script, paper annotations|README.md COMMIT_GUIDE.md versions.txt release.sh .gitignore requirements.txt scripts/00_setup_env.sh src/check_env.py annotations logs/.gitkeep results/.gitkeep logs/00_env_check.log results/yolov9_commit.txt
+v0.2|Data and weight download scripts (COCO val2017, released weights)|scripts/01_get_coco_val.sh scripts/02_get_weights.sh logs/01_get_coco_val.log logs/02_weights.log
+v0.3|Evaluate released YOLOv9 weights on COCO val2017 with logs and log parser|scripts/03_eval_pretrained.sh src/parse_results.py configs/paper_reported.csv logs results/metrics
+v0.4|Paper vs ours comparison table|src/compare_with_paper.py results/comparison.md results/comparison.csv
+v0.5|KITTI conversion and fine-tuning with training logs|src/kitti_to_yolo.py configs/kitti.yaml scripts/04_finetune_kitti.sh logs
+v0.6|Training curves, final report|src/plot_training.py results docs logs
+v0.7|Optional PGI vs GELAN ablation on KITTI|scripts/05_ablation_pgi_kitti.sh logs results
