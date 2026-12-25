@@ -1,0 +1,2 @@
+model,paper_AP,our_AP,delta_AP,paper_AP50,our_AP50,metric_source,verdict
+yolov9-c,53.0,53.0,0.0,70.2,70.3,pycocotools,matches (|d|<=0.5)

@@ -1,0 +1,20 @@
+{
+  "images": 5000,
+  "instances": 36335,
+  "precision": 0.744,
+  "recall": 0.634,
+  "map50": 0.699,
+  "map50_95": 0.53,
+  "speed_ms": {
+    "preprocess": 0.2,
+    "inference": 25.5,
+    "nms": 1.3
+  },
+  "coco_ap": 0.53,
+  "coco_ap50": 0.703,
+  "coco_ap75": 0.578,
+  "coco_ap_small": 0.364,
+  "coco_ap_medium": 0.586,
+  "coco_ap_large": 0.69,
+  "model": "yolov9-c"
+}
