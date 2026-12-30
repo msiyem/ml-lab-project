@@ -4,6 +4,8 @@ datasets/
 weights/
 *.pt
 *.zip
+# Keep source papers local; link to the publisher or repository instead.
+docs/*.pdf
 __pycache__/
 .ipynb_checkpoints/
 # training run folders hold heavy files; we commit logs + metrics + plots instead

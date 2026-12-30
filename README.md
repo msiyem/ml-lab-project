@@ -1,47 +1,74 @@
-# Reproducing YOLOv9 for autonomous-driving object detection
+# YOLOv9 Reproduction for Autonomous Driving
 
-Team 9 – ML Survey Project, domain: *Object detection for autonomous driving*.
+**Team 9 · Machine Learning Survey Project**
+**Topic:** Object detection for autonomous driving
 
-We reproduce **YOLOv9** (Wang, Yeh, Liao, ECCV 2024) in two ways:
+This repository evaluates released YOLOv9 weights on COCO val2017 and provides scripts for a KITTI fine-tuning experiment. It also includes an optional GELAN versus YOLOv9 comparison to explore the contribution of Programmable Gradient Information (PGI).
 
-1. **Paper numbers** – evaluate the authors' released weights on COCO val2017 and compare with the paper's Table 1.
-2. **Driving domain** – fine-tune YOLOv9 on KITTI (cars, pedestrians, cyclists, trucks) with full training logs,
-   and optionally test the paper's central claim (PGI helps) with a small GELAN vs YOLOv9 run.
+## Project scope
 
-The official code is **not** copied here; `scripts/00_setup_env.sh` clones it and stores the commit hash in
-`results/yolov9_commit.txt`.
+- **COCO evaluation:** compare released YOLOv9 checkpoints with the paper's reported results.
+- **KITTI experiment:** convert KITTI labels to YOLO format and fine-tune a YOLOv9 model. This experiment is separate from the COCO comparison.
+- **Optional PGI ablation:** compare GELAN-C and YOLOv9-C under the same KITTI settings. A single run is exploratory and does not establish statistical significance.
 
-## Layout
+The official YOLOv9 repository is cloned by the setup script and is not included here. Its checked-out commit is recorded in `results/yolov9_commit.txt`.
+
+## Current results
+
+The repository contains an evaluation of YOLOv9-C on COCO val2017. The recorded COCO AP is **53.0** and AP50 is **70.3**, compared with the paper's reported 53.0 and 70.2. See [`results/comparison.md`](results/comparison.md) and [`results/metrics/yolov9-c.json`](results/metrics/yolov9-c.json) for the recorded metrics.
+
+KITTI fine-tuning and the optional PGI ablation do not have completed result files in this repository yet. The report in `docs/REPORT_TEMPLATE.md` is a template and should be completed only after those experiments are run.
+
+## Repository layout
+
+```text
+annotations/  Reading notes and paper references
+configs/      Dataset configuration and paper-reported metrics
+docs/         Report template
+logs/         Committed setup and evaluation logs
+results/      COCO metrics and paper comparison
+scripts/      Reproducible setup, download, evaluation, and training commands
+src/          Dataset conversion and result-processing utilities
 ```
-scripts/      numbered steps 00..05 (run in order)
-src/          helper code: log parser, paper-vs-ours table, KITTI converter, plots
-configs/      paper_reported.csv (numbers from the paper), kitti.yaml
-logs/         every run's console log (committed)
-results/      metrics JSON, comparison table, curves
-annotations/  notes for the 3 annotated PDFs
-docs/         report template
-```
 
-## Run (Colab or local GPU)
+## Reproduce the COCO evaluation
+
+Run from the repository root in a Bash environment with a supported Python and PyTorch installation. The scripts download the official code, data, and model weights into ignored local directories.
+
 ```bash
 bash scripts/00_setup_env.sh
 bash scripts/01_get_coco_val.sh
-bash scripts/02_get_weights.sh yolov9-c-converted.pt yolov9-e-converted.pt
-bash scripts/03_eval_pretrained.sh yolov9-c-converted.pt yolov9-e-converted.pt
+bash scripts/02_get_weights.sh yolov9-c-converted.pt
+bash scripts/03_eval_pretrained.sh yolov9-c-converted.pt
 python src/compare_with_paper.py
+```
 
-# KITTI: download data_object_image_2.zip and data_object_label_2.zip from the KITTI website, unzip to datasets/kitti_raw
+Evaluation defaults are image size 640, batch size 32, and device 0. Override them with `IMG`, `BATCH`, and `DEVICE`, for example:
+
+```bash
+BATCH=16 DEVICE=0 bash scripts/03_eval_pretrained.sh yolov9-c-converted.pt
+```
+
+## Run the KITTI experiment
+
+Download the KITTI object detection images and labels from the official KITTI benchmark, then extract them under `datasets/kitti_raw`.
+
+```bash
 python src/kitti_to_yolo.py --kitti-root datasets/kitti_raw --out datasets/kitti_yolo --link
 bash scripts/02_get_weights.sh yolov9-c.pt
 EPOCHS=30 bash scripts/04_finetune_kitti.sh
-python src/plot_training.py results/runs/kitti_yolov9-c_ft --out results/curves.png
 ```
 
-## Results
-See `results/comparison.md` (paper vs ours) and `docs/REPORT_TEMPLATE.md` (fill in after the runs).
+The converter uses a seeded random train/validation split. KITTI results are not directly comparable to COCO AP or to results from papers using different splits and evaluation settings.
 
-## Honest scope notes
-* The paper trains from scratch for 500 epochs on COCO. That is not feasible on Colab, so we evaluate released
-  weights and fine-tune on a smaller driving dataset.
-* KITTI has no official validation split; we use a seeded random split (`--seed 0`).
-* Single runs, single seed: differences of less than about 1 AP are within noise.
+## Limitations
+
+- The original paper trains from scratch on COCO for 500 epochs. This project evaluates released weights instead of reproducing that full training run.
+- The KITTI experiment uses a project-defined random split rather than an official validation split.
+- The reported COCO evaluation is one model and one run. Small metric differences should not be treated as statistically meaningful.
+- The optional PGI comparison is a small, single-seed experiment.
+
+## References
+
+- Wang, C.-Y., Yeh, I.-H., and Liao, H.-Y. M. “YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information.” ECCV 2024. [Paper](https://arxiv.org/abs/2402.13616) · [Official implementation](https://github.com/WongKinYiu/yolov9)
+- KITTI Vision Benchmark Suite. [Object detection benchmark](https://www.cvlibs.net/datasets/kitti/eval_object.php?obj_benchmark=2d)

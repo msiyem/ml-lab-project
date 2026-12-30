@@ -1,24 +1,17 @@
-# Annotated papers (Team 9 – Object detection for autonomous driving)
+# Paper Reading Notes: Team 9
 
-Three papers annotated for the project (paper-list numbers #4, #1, #23). Papers #5, #12 and #16 were taken by a teammate.
+**Project topic:** object detection for autonomous driving
 
-| List # | Paper | Role in the survey | Open PDF |
+Three selected papers are discussed in this folder. The YOLOv9 paper is the basis for the reproduction project; the survey and YOLOv11-TWCS paper provide context for 3D detection and adverse-weather methods.
+
+| List # | Paper | Role in the survey | Source |
 |---|---|---|---|
-| 4 | YOLOv9 (ECCV 2024) | 2D YOLO family; **reproduced in this repo** | https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/04462.pdf (arXiv: 2402.13616) |
-| 1 | Survey of DL-based 3D object detection across sensor modalities (Sensors 2025) | 3D branch overview, benchmark tables, challenges | https://pmc.ncbi.nlm.nih.gov/articles/PMC12431044/ |
-| 23 | YOLOv11-TWCS (Vehicles 2026) | Weather robustness, newest YOLO variant | https://www.mdpi.com/2624-8921/8/1/16 |
+| 4 | YOLOv9 (ECCV 2024) | 2D YOLO family; evaluated in this repository | [Paper](https://arxiv.org/abs/2402.13616) |
+| 1 | Survey of deep learning-based 3D object detection across sensor modalities (Sensors 2025) | 3D detection methods, datasets, and challenges | [Paper](https://www.mdpi.com/1424-8220/25/17/5264) |
+| 23 | YOLOv11-TWCS (Vehicles 2026) | YOLO adaptation for adverse weather | [Paper](https://www.mdpi.com/2624-8921/8/1/16) |
 
-## How to use these files
-These are the **notes to transfer into the PDFs**: open each PDF in any viewer that supports highlights and
-comments (Adobe Reader, Okular, Xodo, Preview, Edge), highlight the passage named in the "Highlight" column
-and type the margin note next to it in your own words. Page numbers are not given on purpose, because they
-depend on the PDF version you download; the section/table names tell you where to look.
+## Reading notes
 
-Colour code used in every file:
-yellow = claim or contribution, green = method/design idea, blue = dataset or setup,
-orange = result number, red = weakness / question to raise.
+The notes identify selected claims, methods, results, and limitations. Section and table labels help locate passages across PDF editions. Verify values and interpretations against the linked source before using them in a report or presentation. These notes do not replace reading the papers. Follow the course rules for attribution and disclosure of tools used in preparing project materials.
 
-**Read the papers yourself.** The Q&A tests both partners on everything, and the project rules say AI may help
-with summarising but you must read the papers. Treat these notes as a map: check every number against the PDF
-(I read the text of each paper but could not see every figure and table image) and rewrite notes so they sound
-like you. Your partner must annotate three *different* papers.
+Colour key: yellow = claim or contribution; green = method or design; blue = dataset or setup; orange = result; red = limitation or question.
