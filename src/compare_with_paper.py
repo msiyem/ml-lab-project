@@ -31,7 +31,7 @@ def main():
     rows = []
     for model, d in sorted(ours.items()):
         if model not in paper:
-            continue  # e.g. KITTI runs have no paper number
+            continue  # skip metrics without a matching paper-reported COCO row
         p = paper[model]
         # prefer pycocotools numbers (0-1 scale) because the paper uses COCO AP
         if "coco_ap" in d:
