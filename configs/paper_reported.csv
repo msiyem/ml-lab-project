@@ -1,5 +1,0 @@
-model,ap,ap50,ap75,params_m,flops_g,source
-yolov9-s,46.8,63.4,50.7,7.1,26.4,YOLOv9 paper Table 1 (COCO val; ECCV 2024) - re-check against the PDF
-yolov9-m,51.4,68.1,56.1,20.0,76.3,YOLOv9 paper Table 1 (COCO val; ECCV 2024) - re-check against the PDF
-yolov9-c,53.0,70.2,57.8,25.3,102.1,YOLOv9 paper Table 1 (COCO val; ECCV 2024) - re-check against the PDF
-yolov9-e,55.6,72.8,60.6,57.3,189.0,YOLOv9 paper Table 1 (COCO val; ECCV 2024) - re-check against the PDF

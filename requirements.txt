@@ -1,4 +1,0 @@
-# Helper scripts only. The YOLOv9 code has its own requirements.txt (installed by scripts/00_setup_env.sh).
-numpy
-matplotlib
-pillow

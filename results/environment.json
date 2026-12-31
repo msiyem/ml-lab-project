@@ -1,0 +1,12 @@
+{
+  "yolov9_commit": "5b1ea9a8b3f0ffe4fe0e203ec6232d788bb3fcff",
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.4.6",
+  "cuda": true,
+  "gpu": "Tesla T4",
+  "img": 640,
+  "batch": 16,
+  "conf": 0.001,
+  "iou": 0.7
+}

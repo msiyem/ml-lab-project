@@ -1,46 +1,32 @@
-# YOLOv9 COCO Result Reproduction
+﻿# YOLOv9 COCO evaluation reproduction
 
-**Team 9 · Machine Learning Survey Project**
+This repository evaluates the authors' released YOLOv9 checkpoints on COCO val2017. It does not retrain the models from scratch.
 
-This repository evaluates the authors' released YOLOv9 weights on COCO val2017 and compares the result with the YOLOv9 paper. The scope is a released-weight evaluation; it does not retrain the model from scratch.
+## Run it
 
-## Recorded result
+Open [`notebook/YOLOv9_COCO_Reproduction.ipynb`](notebook/YOLOv9_COCO_Reproduction.ipynb) in Google Colab and run the cells from top to bottom. The notebook pins the official YOLOv9 repository commit, downloads COCO val2017 and the selected released weights, evaluates the requested models, and writes metrics, logs, and a paper comparison.
 
-The checked-in YOLOv9-C evaluation reports COCO AP **53.0** and AP50 **70.3**, compared with the paper's reported 53.0 and 70.2. See [`results/comparison.md`](results/comparison.md), [`results/metrics/yolov9-c.json`](results/metrics/yolov9-c.json), and the evaluation log in `logs/`.
+At the top of the notebook, set `MODELS` to choose checkpoints. The default evaluates YOLOv9-T/S/M/C/E. `BATCH` defaults to 16 for a 16 GB Colab T4; reduce it if you run out of GPU memory. The first run downloads several gigabytes and may take a while. Colab runtime files are temporary, so download the results ZIP produced by the last cell.
 
-## Reproduce the evaluation
+## Recorded results
 
-Run from the repository root in a Bash environment with a supported Python and PyTorch installation. The scripts download the official code, COCO validation data, and model weights into ignored local directories.
+The checked-in runs use image size 640, batch size 16, confidence threshold 0.001, and NMS IoU 0.7 on a Tesla T4. Headline COCO AP is close to the paper for all five models:
 
-```bash
-bash scripts/00_setup_env.sh
-bash scripts/01_get_coco_val.sh
-bash scripts/02_get_weights.sh yolov9-c-converted.pt
-bash scripts/03_eval_pretrained.sh yolov9-c-converted.pt
-python src/compare_with_paper.py
-```
+| Model | Paper AP | Reproduced AP | Delta | Paper AP50 | Reproduced AP50 |
+|---|---:|---:|---:|---:|---:|
+| YOLOv9-T | 38.3 | 38.2 | -0.1 | 53.1 | 53.1 |
+| YOLOv9-S | 46.8 | 46.9 | +0.1 | 63.4 | 63.4 |
+| YOLOv9-M | 51.4 | 51.4 | 0.0 | 68.1 | 68.1 |
+| YOLOv9-C | 53.0 | 53.0 | 0.0 | 70.2 | 70.3 |
+| YOLOv9-E | 55.6 | 55.6 | 0.0 | 72.8 | 72.8 |
 
-Evaluation defaults are image size 640, batch size 32, and device 0. Override them with `IMG`, `BATCH`, and `DEVICE` as needed.
+Headline AP closely matches, but not every size-specific metric does. YOLOv9-S medium-object AP is 52.0 versus 56.0 in the paper (4.0 points lower); YOLOv9-E small-object AP is 39.6 versus 40.2 (0.6 lower). See [`results/comparison.csv`](results/comparison.csv) for every recorded metric and [`results/comparison.md`](results/comparison.md) for the headline table. These differences should be discussed in any report rather than hidden by the headline AP match.
 
-## Scope and limitations
+The run environment and settings are in [`results/environment.json`](results/environment.json); per-model console logs and parsed metrics are in `logs/` and `results/metrics/`.
 
-- The paper trains from scratch on COCO for 500 epochs. This project evaluates released weights and does not reproduce that full training run.
-- The checked-in comparison covers YOLOv9-C and one evaluation run. Small differences should not be treated as statistically meaningful.
-- COCO evaluation measures general object detection performance. This repository does not run a driving-dataset fine-tuning experiment or claim a driving-domain result.
+## References and scope
 
-## Repository layout
+- Wang, C.-Y., Yeh, I.-H., and Liao, H.-Y. M. “YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information.” [Paper](https://arxiv.org/abs/2402.13616) · [Official code](https://github.com/WongKinYiu/yolov9)
+- [COCO dataset](https://cocodataset.org/)
 
-```text
-annotations/  Paper reading notes and references
-configs/      Paper-reported COCO metrics
-docs/         COCO reproduction report template
-logs/         Committed setup and evaluation logs
-results/      COCO metrics and paper comparison
-scripts/      Environment, data, weights, and evaluation steps
-src/          Environment checks and result-processing utilities
-```
-
-## References
-
-- Wang, C.-Y., Yeh, I.-H., and Liao, H.-Y. M. “YOLOv9: Learning What You Want to Learn Using Programmable Gradient Information.” ECCV 2024. [Paper](https://arxiv.org/abs/2402.13616) · [Official implementation](https://github.com/WongKinYiu/yolov9)
-- Lin, T.-Y., et al. “Microsoft COCO: Common Objects in Context.” [COCO dataset](https://cocodataset.org/)
+The project evaluates released weights; it does not reproduce the paper's 500-epoch training run. COCO results do not establish performance on a driving dataset. Source paper PDFs are kept local and are not required to run the notebook.
