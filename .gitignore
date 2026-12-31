@@ -5,8 +5,6 @@ weights/
 *.pt
 *.zip
 
-# Source papers are kept locally; cite their publisher/repository links instead.
-paper/*.pdf
 
 # Jupyter-generated files and local output archives.
 __pycache__/
